@@ -65,6 +65,8 @@ static const char *termcmd[]  = { "alacritty", NULL };
 static const char *upbrightness[]   = { "brightnessctl", "set", "+10%", NULL };
 static const char *downbrightness[] = { "brightnessctl", "set", "10%-", NULL };
 
+#include "shift-tools.c"
+
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
 	{ MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
@@ -106,6 +108,26 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_minus, scratchpad_show, {0} },
 	{ MODKEY|ShiftMask,             XK_minus, scratchpad_hide, {0} },
 	{ MODKEY,                       XK_equal,scratchpad_remove,{0} },
+
+	/* modifier                     key        function        argument */
+    { MODKEY,                       XK_comma,  shiftview,      {.i = -1 } },   // geser view ke kiri
+    { MODKEY,                       XK_period, shiftview,      {.i = +1 } },   // geser view ke kanan
+
+    // Arrow keys (lebih intuitif)
+    { MODKEY,                       XK_Left,   shiftview,      {.i = -1 } },
+    { MODKEY,                       XK_Right,  shiftview,      {.i = +1 } },
+
+    // Geser + skip tag kosong
+    { MODKEY|ShiftMask,             XK_comma,  shiftviewclients, {.i = -1 } },
+    { MODKEY|ShiftMask,             XK_period, shiftviewclients, {.i = +1 } },
+
+    // Geser client/window ke tag sebelah
+    { MODKEY|ShiftMask,             XK_Left,   shifttag,       {.i = -1 } },
+    { MODKEY|ShiftMask,             XK_Right,  shifttag,       {.i = +1 } },
+
+    // Bonus: geser client + langsung pindah view
+    { MODKEY|ControlMask,           XK_Right,  shiftboth,      {.i = +1 } },
+    /* ... keybinding lain kamu */
 };
 
 /* button definitions */
