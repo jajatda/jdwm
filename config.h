@@ -7,8 +7,8 @@ static const unsigned int borderpx  = 1;        /* border pixel of windows */
 static const unsigned int snap      = 32;       /* snap pixel */
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
-static const char *fonts[]          = { "monospace:size=10" };
-static const char dmenufont[]       = "monospace:size=10";
+static const char *fonts[]          = { "Ubuntu Arabic:size=9" };
+static const char dmenufont[]       = "Ubuntu Arabic:size=9";
 static const char col_gray1[]       = "#222222";
 static const char col_gray2[]       = "#444444";
 static const char col_gray3[]       = "#bbbbbb";
@@ -67,6 +67,8 @@ static const char *downbrightness[] = { "brightnessctl", "set", "10%-", NULL };
 static const char *upvol[]   = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "2%+",   NULL };
 static const char *downvol[] = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "2%-",   NULL };
 static const char *mutevol[] = { "wpctl", "set-mute",   "@DEFAULT_AUDIO_SINK@", "toggle", NULL };
+// static const char *hiberncmd[] = { "/bin/sh", "-c", "printf 'Hibernate? [y/N] '; read ans; [ \"$ans\" = y ] && systemctl hibernate", NULL };
+static const char *hiberncmd[] = { "systemctl", "hibernate", NULL };
 
 #include "shift-tools.c"
 
@@ -133,7 +135,8 @@ static const Key keys[] = {
 
     // Bonus: geser client + langsung pindah view
     { MODKEY|ControlMask,           XK_Right,  shiftboth,      {.i = +1 } },
-    /* ... keybinding lain kamu */
+    /* Hibernasi */
+	{ MODKEY|ShiftMask,             XK_h,      spawn,          {.v = hiberncmd } },
 };
 
 /* button definitions */
